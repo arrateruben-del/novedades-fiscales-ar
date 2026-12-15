@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novedades fiscales y laborales</title>
+  <meta name="description" content="Novedades impositivas y laborales argentinas, reunidas por tema y con API para automatizaciones.">
+  <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="./">Novedades fiscales y laborales</a>
+    <nav id="menu" aria-label="Secciones" hidden>
+      <button type="button" data-vista="novedades" aria-current="page">Novedades</button>
+      <button type="button" data-vista="fuentes">Fuentes</button>
+      <button type="button" data-vista="tokens">API token</button>
+      <button type="button" id="salir">Salir</button>
+    </nav>
+  </header>
+
+  <noscript><p class="aviso">Esta página necesita JavaScript.</p></noscript>
+  <p id="sin-api" class="aviso" role="alert" hidden>No hay una API respondiendo en esta dirección. Si estás viendo la página publicada sin servidor, instalá la API siguiendo el README del proyecto.</p>
+
+  <main>
+    <section id="vista-acceso" class="acceso" hidden>
+      <div>
+        <h1>Impuestos y trabajo, en un solo lugar</h1>
+        <p>Boletín Oficial, ARCA, ARBA, COMARB, SRT, tribunales y medios especializados, ordenados por tema y listos para usar desde n8n.</p>
+      </div>
+      <form id="form-acceso">
+        <h2 id="titulo-acceso">Ingresar</h2>
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="40">
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password" autocomplete="current-password" required maxlength="200">
+        <p id="error-acceso" class="error" role="alert"></p>
+        <button class="principal" type="submit">Ingresar</button>
+        <button id="cambiar-modo" class="enlace" type="button" hidden>Crear una cuenta</button>
+        <p id="nota-registro" class="chico" hidden>Al crear la cuenta aceptás los <a href="terms/">Términos y Condiciones</a> y la <a href="privacy/">Política de Privacidad</a>.</p>
+      </form>
+    </section>
+
+    <section id="vista-novedades" class="tablero" hidden>
+      <aside aria-label="Filtrar por tema">
+        <button id="abrir-temas" type="button" aria-expanded="false" aria-controls="temas">Filtrar por tema</button>
+        <div id="temas"></div>
+      </aside>
+      <div>
+        <form id="filtros" role="search">
+          <label class="crece">Buscar <input id="q" type="search" placeholder="Por ejemplo, retenciones"></label>
+          <label>Fuente <select id="fuente"><option value="">Todas</option></select></label>
+          <label>Desde <input id="desde" type="date"></label>
+          <label>Hasta <input id="hasta" type="date"></label>
+        </form>
+        <div class="resumen">
+          <p id="total" aria-live="polite"></p>
+          <button id="limpiar" class="enlace" type="button" hidden>Quitar filtros</button>
+        </div>
+        <ol id="lista"></ol>
+        <button id="mas" type="button" hidden>Ver más</button>
+      </div>
+    </section>
+
+    <section id="vista-fuentes" class="columna" hidden>
+      <div class="titulo">
+        <h1>Fuentes</h1>
+        <button id="actualizar" type="button">Leer ahora</button>
+      </div>
+      <p id="nota-fuentes" aria-live="polite"></p>
+      <div id="tabla-fuentes"></div>
+    </section>
+
+    <section id="vista-tokens" class="columna" hidden>
+      <h1>API token</h1>
+      <p>Sirve para que n8n u otra automatización lea las novedades sin tu contraseña. Solo permite leer: no puede crear otros tokens ni cambiar tu cuenta.</p>
+      <form id="form-token">
+        <label class="crece">Nombre <input id="nombre-token" required maxlength="60" placeholder="n8n"></label>
+        <label>Duración
+          <select id="dias-token"><option value="90">90 días</option><option value="365">1 año</option><option value="">Sin vencimiento</option></select>
+        </label>
+        <button class="principal" type="submit">Generar token</button>
+      </form>
+      <p id="error-token" class="error" role="alert"></p>
+      <div id="token-nuevo" class="token" hidden>
+        <p><strong>Copialo ahora.</strong> Por seguridad no se vuelve a mostrar.</p>
+        <div><code id="valor-token"></code><button id="copiar" type="button">Copiar</button></div>
+      </div>
+      <div id="lista-tokens"></div>
+      <h2>Cómo usarlo en n8n</h2>
+      <p>En un nodo <strong>HTTP Request</strong>, método GET, con una credencial <strong>Bearer Auth</strong> que tenga el token:</p>
+      <pre><code id="ejemplo"></code></pre>
+      <p>Guardá el <code>ultimo_id</code> de cada respuesta y mandalo como <code>despues_de</code> en la siguiente: vas a recibir solo lo nuevo.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Los titulares y resúmenes pertenecen a cada fuente. Verificá siempre la norma original.</p>
+    <p><a href="privacy/">Privacidad</a> <a href="terms/">Términos</a></p>
+  </footer>
+  <script src="assets/app.js" type="module"></script>
+</body>
+</html>

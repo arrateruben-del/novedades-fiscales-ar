@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+datos/*
+!datos/.gitkeep
+*.log
+.claude/
